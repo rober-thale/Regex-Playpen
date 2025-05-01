@@ -1,0 +1,8 @@
+[project]
+name = "regex-playpen"
+version = "0.1.0"
+description = "CLI to experiment with regex patterns"
+requires-python = ">=3.9"
+
+[project.scripts]
+regex-playpen = "src.regex_playpen.cli:main"
