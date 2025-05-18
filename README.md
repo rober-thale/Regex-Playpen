@@ -6,3 +6,10 @@ Goals:
 - Quick test patterns
 - Save and load snippets
 - Explain matches
+
+Quickstart
+- Run: `python -m src.regex_playpen.cli "\\d+" -t "a99b" -j`
+- Or with file: `python -m src.regex_playpen.cli "[\w.-]+@[\w.-]+" -t @examples/sample.txt`
+
+Notes
+- Flags: i (ignorecase), m (multiline), s (dotall)
