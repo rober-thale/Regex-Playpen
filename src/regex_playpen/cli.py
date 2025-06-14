@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import argparse, json, re, pathlib
+from .explain import explain
 
 DEF_TEXT = 'lorem ipsum 123 ABC xyz\nfoo@bar.com 555-123-4567'
 
