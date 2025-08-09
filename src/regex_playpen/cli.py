@@ -20,7 +20,7 @@ def run(pattern, text, flags_str):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description='Regex Playpen CLI')
-    p.add_argument('pattern', help='regex pattern')
+    p.add_argument('pattern', help='regex pattern or :preset')
     p.add_argument('-t','--text', help='input text or @file', default=DEF_TEXT)
     p.add_argument('-f','--flags', help='flags like i,m,s', default='')
     p.add_argument('-j','--json', action='store_true', help='print json')
@@ -29,7 +29,9 @@ def main(argv=None):
     if text.startswith('@'):
         path = pathlib.Path(text[1:])
         text = path.read_text(encoding='utf-8')
-    res = run(args.pattern, text, args.flags)
+    from .presets import load_preset
+    pattern = load_preset(args.pattern[1:]) if args.pattern.startswith(':') else args.pattern
+    res = run(pattern, text, args.flags)
     if args.json:
         print(json.dumps(res, indent=2))
     else:
