@@ -13,3 +13,6 @@ Quickstart
 
 Notes
 - Flags: i (ignorecase), m (multiline), s (dotall)
+Presets
+- Use `:email` preset against `examples/sample.txt`:
+  `python -m src.regex_playpen.cli :email -t @examples/sample.txt -j`
